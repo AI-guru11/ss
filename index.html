@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXTGEN Creative Agency | وكالة الجيل القادم</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        darkMode: 'class'
+        , theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Tajawal', 'system-ui', 'sans-serif']
+            , }
+            , colors: {
+              scarlet: '#E53935'
+              , aqua: '#81D8D0'
+              , beige: '#F7F2EA'
+              , dark: '#0A0A0A'
+              , purple: '#8B5CF6'
+            , }
+            , borderRadius: {
+              '4xl': '2.5rem'
+            , }
+          }
+        }
+      }
+    </script>
+  </head>
+
+  <body class="antialiased">
+
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+      <div class="glow-scarlet -top-40 -right-40"></div>
+      <div class="glow-aqua top-1/2 left-0"></div>
+      <div class="glow-scarlet bottom-0 right-1/3"></div>
+    </div>
+    <div class="grid-overlay"></div>
+    <div class="noise-overlay"></div>
+
+    <nav class="fixed top-0 w-full z-50 px-6 py-4 glass-card !rounded-none border-x-0 border-t-0">
+      <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-scarlet to-aqua flex items-center justify-center text-white font-bold text-xl">N</div>
+          <span class="text-2xl font-bold gradient-text" data-ar="نكست جين" data-en="NEXTGEN">نكست جين</span>
+        </div>
+
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#services" class="hover:text-scarlet transition-colors font-medium" data-ar="الخدمات" data-en="Services">الخدمات</a>
+          <a href="#shop" class="hover:text-scarlet transition-colors font-medium" data-ar="المتجر" data-en="Shop">المتجر</a>
+          <a href="#portfolio" class="hover:text-scarlet transition-colors font-medium" data-ar="أعمالنا" data-en="Portfolio">أعمالنا</a>
+          <a href="#brief" class="hover:text-scarlet transition-colors font-medium" data-ar="ابدأ مشروع" data-en="Start Project">ابدأ مشروع</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <button onclick="toggleTheme()" class="p-2 rounded-full glass-card hover:scale-110 transition-transform" aria-label="تبديل الوضع الداكن/الفاتح">
+            <i data-lucide="sun-moon" class="w-5 h-5"></i>
+          </button>
+          <button onclick="toggleLanguage()" class="px-4 py-2 rounded-full glass-card font-bold text-sm hover:bg-scarlet hover:text-white transition-all" id="langBtn" aria-label="تبديل اللغة">
+            EN
+          </button>
+          <button onclick="toggleCart()" class="p-2 rounded-full glass-card hover:scale-110 transition-transform relative" aria-label="عرض سلة المشتريات">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span id="cartCount" class="absolute -top-1 -right-1 w-5 h-5 bg-scarlet text-white text-xs rounded-full flex items-center justify-center hidden" aria-live="polite">0</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <section class="relative min-h-screen flex items-center justify-center pt-20 px-6 overflow-hidden">
+      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center relative z-10">
+        <div class="space-y-8 text-center md:text-right">
+          <div class="inline-block px-4 py-2 rounded-full glass-card text-sm font-medium text-aqua mb-4">
+            <span data-ar="وكالة دعاية وإعلان وتصاميم" data-en="Advertising & Design Agency">وكالة دعاية وإعلان وتصاميم</span>
+          </div>
+          <h1 class="text-5xl md:text-7xl font-black leading-tight">
+            <span data-ar="نصنع" data-en="We Craft">نصنع</span>
+            <span class="gradient-text block mt-2" data-ar="الأفكار" data-en="Ideas">الأفكار</span>
+          </h1>
+          <p class="text-xl text-[var(--text-secondary)] leading-relaxed max-w-lg mx-auto md:mx-0" data-ar="نحن نجمع بين الإبداع والإعلان والتصميم لنخلق حملات تترك أثراً وتُحلِّق بعلامتك إلى المستقبل." data-en="We combine creativity, advertising and design to create campaigns that leave an impact and elevate your brand into the future.">
+            نحن نجمع بين الإبداع والإعلان والتصميم لنخلق حملات تترك أثراً وتُحلِّق بعلامتك إلى المستقبل.
+          </p>
+          <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+            <div class="glass-card p-4 flex items-center gap-3">
+              <div class="text-3xl font-extrabold gradient-text">100+</div>
+              <div class="flex flex-col text-right">
+                <span class="text-sm font-bold" data-ar="عميل راضٍ" data-en="Satisfied Clients">عميل راضٍ</span>
+                <span class="text-xs text-[var(--text-secondary)]" data-ar="مشاريع مكتملة" data-en="Completed Projects">مشاريع مكتملة</span>
+              </div>
+            </div>
+            <div class="glass-card p-4 flex items-center gap-3">
+              <div class="text-3xl font-extrabold gradient-text">50+</div>
+              <div class="flex flex-col text-right">
+                <span class="text-sm font-bold" data-ar="حملة ناجحة" data-en="Successful Campaigns">حملة ناجحة</span>
+                <span class="text-xs text-[var(--text-secondary)]" data-ar="إبداعية وإعلانية" data-en="Creative & Advertising">إبداعية وإعلانية</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+            <button onclick="scrollToSection('brief')" class="btn-glow px-8 py-4 rounded-full bg-gradient-to-r from-scarlet to-purple text-white font-bold text-lg hover:shadow-lg hover:shadow-scarlet/30 transition-all transform hover:-translate-y-1">
+              <span data-ar="ابدأ مشروعك" data-en="Start Your Project">ابدأ مشروعك</span>
+            </button>
+            <button onclick="scrollToSection('portfolio')" class="px-8 py-4 rounded-full glass-card font-bold text-lg hover:bg-white/10 transition-all">
+              <span data-ar="شاهد أعمالنا" data-en="View Our Work">شاهد أعمالنا</span>
+            </button>
+          </div>
+        </div>
+        <div class="relative flex justify-center">
+          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&q=80" alt="Creative Visual" class="w-full max-w-md animate-float rounded-3xl shadow-2xl" />
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="py-24 px-6 relative">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold mb-4" data-ar="خدماتنا" data-en="Our Services">خدماتنا</h2>
+          <p class="text-[var(--text-secondary)] text-lg" data-ar="حلول إبداعية متكاملة لعلامتك التجارية" data-en="Integrated creative solutions for your brand">حلول إبداعية متكاملة لعلامتك التجارية</p>
+        </div>
+        <div id="servicesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <section id="shop" class="py-24 px-6 relative min-h-screen">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl md:text-5xl font-bold mb-4" data-ar="المتجر الإلكتروني" data-en="Online Store">المتجر الإلكتروني</h2>
+          <p class="text-[var(--text-secondary)] text-lg" data-ar="تسوق أحدث المنتجات والخدمات الإبداعية" data-en="Shop the latest creative products and services">تسوق أحدث المنتجات والخدمات الإبداعية</p>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+          <aside class="w-full lg:w-1/4 space-y-6">
+            <div class="glass-card p-6 rounded-3xl">
+              <h3 class="font-bold mb-4 text-xl" data-ar="بحث" data-en="Search">بحث</h3>
+              <div class="relative">
+                <input type="text" id="searchInput" onkeyup="handleSearch()" placeholder="ابحث عن منتج..." class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-scarlet transition-colors text-sm" aria-label="البحث عن منتج">
+                <i data-lucide="search" class="absolute left-3 top-3.5 w-5 h-5 text-[var(--text-secondary)]"></i>
+              </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-3xl">
+              <h3 class="font-bold mb-4 text-xl border-b border-white/10 pb-2" data-ar="التصنيفات" data-en="Categories">التصنيفات</h3>
+              <div class="space-y-3" id="categoryFilters">
+                <label class="flex items-center gap-3 cursor-pointer group">
+                  <input type="radio" name="category" value="all" checked onchange="filterProducts('all')" class="w-4 h-4 accent-scarlet">
+                  <span class="text-[var(--text-secondary)] group-hover:text-white transition-colors">الكل</span>
+                </label>
+                <label class="flex items-center gap-3 cursor-pointer group">
+                  <input type="radio" name="category" value="neon" onchange="filterProducts('neon')" class="w-4 h-4 accent-scarlet">
+                  <span class="text-[var(--text-secondary)] group-hover:text-white transition-colors">إضاءة نيون</span>
+                </label>
+                <label class="flex items-center gap-3 cursor-pointer group">
+                  <input type="radio" name="category" value="canvas" onchange="filterProducts('canvas')" class="w-4 h-4 accent-scarlet">
+                  <span class="text-[var(--text-secondary)] group-hover:text-white transition-colors">لوحات فنية</span>
+                </label>
+                <label class="flex items-center gap-3 cursor-pointer group">
+                  <input type="radio" name="category" value="stands" onchange="filterProducts('stands')" class="w-4 h-4 accent-scarlet">
+                  <span class="text-[var(--text-secondary)] group-hover:text-white transition-colors">ستاندات عرض</span>
+                </label>
+                <label class="flex items-center gap-3 cursor-pointer group">
+                  <input type="radio" name="category" value="gifts" onchange="filterProducts('gifts')" class="w-4 h-4 accent-scarlet">
+                  <span class="text-[var(--text-secondary)] group-hover:text-white transition-colors">هدايا دعائية</span>
+                </label>
+              </div>
+            </div>
+          </aside>
+
+          <div class="w-full lg:w-3/4">
+            <div class="glass-card p-4 rounded-3xl mb-8 flex flex-wrap justify-between items-center gap-4">
+              <p class="text-[var(--text-secondary)] text-sm"><span id="resultCount" class="font-bold text-white">0</span> منتج متوفر</p>
+              <div class="flex items-center gap-3">
+                <span class="text-sm text-[var(--text-secondary)]" data-ar="ترتيب حسب:" data-en="Sort by:">ترتيب حسب:</span>
+                <select onchange="sortProducts(this.value)" class="bg-[#0A0A0A] border border-white/10 rounded-lg px-3 py-1 text-sm focus:outline-none focus:border-scarlet">
+                  <option value="featured">المميز</option>
+                  <option value="price-low">السعر: الأقل للأعلى</option>
+                  <option value="price-high">السعر: الأعلى للأقل</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="relative">
+              <div class="absolute -top-10 left-0 text-sm text-[var(--text-secondary)] flex items-center gap-2 animate-pulse">
+                <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+                <span data-ar="اسحب للتصفح" data-en="Swipe to browse">اسحب للتصفح</span>
+              </div>
+              <div id="productsGrid" class="horizontal-snap hide-scrollbar py-4"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="brief" class="py-24 px-6 relative">
+      <div class="max-w-4xl mx-auto glass-card p-8 md:p-12">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-bold mb-4" data-ar="نموذج طلب مشروع" data-en="Project Request Form">نموذج طلب مشروع</h2>
+          <p class="text-[var(--text-secondary)]" data-ar="أخبرنا عن مشروعك وسنقوم بالتواصل معك خلال 24 ساعة" data-en="Tell us about your project and we'll contact you within 24 hours">أخبرنا عن مشروعك وسنقوم بالتواصل معك خلال 24 ساعة</p>
+        </div>
+        <div class="flex justify-between mb-12 relative">
+          <div class="absolute top-1/2 left-0 w-full h-1 bg-gray-700/20 -z-10 rounded-full"></div>
+          <div class="absolute top-1/2 left-0 h-1 bg-gradient-to-r from-scarlet to-aqua -z-10 rounded-full transition-all duration-500" id="progressBar" style="width: 0%"></div>
+          <div class="progress-step active w-10 h-10 rounded-full glass-card flex items-center justify-center font-bold" data-step="1">1</div>
+          <div class="progress-step w-10 h-10 rounded-full glass-card flex items-center justify-center font-bold" data-step="2">2</div>
+          <div class="progress-step w-10 h-10 rounded-full glass-card flex items-center justify-center font-bold" data-step="3">3</div>
+          <div class="progress-step w-10 h-10 rounded-full glass-card flex items-center justify-center font-bold" data-step="4">4</div>
+          <div class="progress-step w-10 h-10 rounded-full glass-card flex items-center justify-center font-bold" data-step="5">5</div>
+        </div>
+
+        <form id="wizardForm" onsubmit="handleWizardSubmit(event)">
+          <div class="wizard-step" data-step="1">
+            <h3 class="text-2xl font-bold mb-6 text-center" data-ar="ما نوع المشروع؟" data-en="What type of project?">ما نوع المشروع؟</h3>
+            <div class="grid md:grid-cols-2 gap-4">
+              <label class="cursor-pointer">
+                <input type="radio" name="projectType" value="branding" class="peer hidden" required>
+                <div class="glass-card p-6 peer-checked:border-scarlet peer-checked:bg-scarlet/10 transition-all hover:scale-105">
+                  <i data-lucide="palette" class="w-8 h-8 mb-3 text-scarlet"></i>
+                  <div class="font-bold" data-ar="هوية بصرية" data-en="Brand Identity">هوية بصرية</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="projectType" value="web" class="peer hidden">
+                <div class="glass-card p-6 peer-checked:border-aqua peer-checked:bg-aqua/10 transition-all hover:scale-105">
+                  <i data-lucide="globe" class="w-8 h-8 mb-3 text-aqua"></i>
+                  <div class="font-bold" data-ar="موقع إلكتروني" data-en="Website">موقع إلكتروني</div>
+                </div>
+              </label>
+            </div>
+          </div>
+          <div class="wizard-step hidden" data-step="2">
+            <h3 class="text-2xl font-bold mb-6 text-center">الميزانية</h3>
+            <div class="space-y-4">
+              <label class="flex items-center gap-4 glass-card p-4 cursor-pointer hover:bg-scarlet/5">
+                <input type="radio" name="budget" value="1000-3000" class="w-5 h-5 accent-scarlet" required>
+                <div class="font-bold">1,000 - 3,000 ريال</div>
+              </label>
+            </div>
+          </div>
+          <div class="wizard-step hidden" data-step="3">
+            <div class="glass-card p-6 text-center">
+              <p>Timeline Step</p>
+            </div>
+          </div>
+          <div class="wizard-step hidden" data-step="4">
+            <h3 class="text-2xl font-bold mb-6 text-center">التفاصيل</h3>
+            <textarea name="details" rows="4" class="w-full glass-card bg-transparent p-4 rounded-2xl focus:outline-none focus:border-scarlet" placeholder="التفاصيل..." required></textarea>
+          </div>
+          <div class="wizard-step hidden" data-step="5">
+            <h3 class="text-2xl font-bold mb-6 text-center">التواصل</h3>
+            <input type="text" name="name" class="w-full glass-card bg-transparent p-4 rounded-2xl mb-4" placeholder="الاسم" required aria-label="الاسم الكامل">
+            <input type="tel" name="phone" class="w-full glass-card bg-transparent p-4 rounded-2xl" placeholder="رقم الجوال" required aria-label="رقم الجوال">
+          </div>
+
+          <div class="flex justify-between mt-8 pt-8 border-t border-[var(--glass-border)]">
+            <button type="button" onclick="prevStep()" id="prevBtn" class="px-6 py-3 rounded-full glass-card font-bold hidden hover:bg-white/10 transition-colors">السابق</button>
+            <div class="flex-1"></div>
+            <button type="button" onclick="nextStep()" id="nextBtn" class="px-8 py-3 rounded-full bg-gradient-to-r from-scarlet to-purple text-white font-bold hover:shadow-lg transition-all">التالي</button>
+            <button type="submit" id="submitBtn" class="hidden px-8 py-3 rounded-full bg-gradient-to-r from-scarlet to-aqua text-white font-bold hover:shadow-lg transition-all">إرسال عبر واتساب</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="portfolio" class="py-24 px-6 relative">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold mb-4" data-ar="أعمالنا" data-en="Our Portfolio">أعمالنا</h2>
+        </div>
+        <div class="mb-16 glass-card p-4">
+          <h3 class="text-2xl font-bold mb-6 text-center" data-ar="قبل وبعد" data-en="Before & After">قبل وبعد</h3>
+          <div class="before-after-container h-[400px] rounded-3xl overflow-hidden relative" id="beforeAfter">
+            <div class="before-image" style="background-image: url('https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80');"></div>
+            <div class="after-image" style="background-image: url('https://images.unsplash.com/photo-1600607686527-6fb886090705?w=800&q=80');" id="afterImage"></div>
+            <div class="slider-handle" id="sliderHandle" style="left: 50%">
+              <div class="slider-button"><i data-lucide="move-horizontal" class="w-5 h-5 text-gray-800"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="masonry-grid" id="masonryGallery"></div>
+      </div>
+    </section>
+
+    <footer class="py-12 px-6 border-t border-[var(--glass-border)] mt-24">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-scarlet to-aqua flex items-center justify-center text-white font-bold">N</div>
+          <span class="text-2xl font-bold gradient-text">NEXTGEN</span>
+        </div>
+        <div class="text-[var(--text-secondary)] text-center">
+          <span data-ar="جميع الحقوق محفوظة © 2024" data-en="All rights reserved © 2024">جميع الحقوق محفوظة © 2024</span>
+        </div>
+      </div>
+    </footer>
+
+    <div id="floatingCart" class="fixed bottom-6 left-6 z-50 glass-card p-4 cart-float hidden transform transition-all duration-300 translate-y-full opacity-0">
+      <div class="flex items-center gap-4">
+        <div class="relative">
+          <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+          <span id="floatingCartCount" class="absolute -top-2 -right-2 w-5 h-5 bg-scarlet text-white text-xs rounded-full flex items-center justify-center">0</span>
+        </div>
+        <div>
+          <div class="font-bold text-sm" data-ar="سلة المشتريات" data-en="Shopping Cart">سلة المشتريات</div>
+          <div class="text-aqua font-bold" id="cartTotal">0 ريال</div>
+        </div>
+        <button onclick="checkoutWhatsApp()" class="ml-4 px-4 py-2 rounded-full bg-green-500 text-white text-sm font-bold hover:bg-green-600 transition-colors flex items-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>واتساب</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="productModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 modal-backdrop">
+      <div class="absolute inset-0" onclick="closeModal()"></div>
+      <div class="relative w-full max-w-4xl glass-card bg-[#0A0A0A]/90 border border-white/10 rounded-3xl overflow-hidden modal-content flex flex-col md:flex-row shadow-2xl">
+        <button onclick="closeModal()" class="absolute top-4 right-4 z-20 p-2 rounded-full bg-black/50 text-white hover:bg-scarlet transition-colors">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <div class="w-full md:w-1/2 h-64 md:h-auto relative bg-black/40">
+          <img id="modalImage" src="" alt="Product" class="w-full h-full object-cover">
+          <div id="modalBadge" class="absolute top-4 left-4"></div>
+        </div>
+        <div class="w-full md:w-1/2 p-8 flex flex-col">
+          <div class="mb-auto">
+            <span id="modalCategory" class="text-aqua text-sm font-bold uppercase tracking-wider mb-2 block">Category</span>
+            <h2 id="modalTitle" class="text-3xl font-bold mb-4">Product Name</h2>
+            <div class="flex items-center gap-4 mb-6">
+              <div class="text-3xl font-bold text-white" id="modalPrice">0 SAR</div>
+              <div class="text-lg text-gray-500 line-through" id="modalOldPrice"></div>
+            </div>
+            <div class="flex items-center gap-2 mb-6 text-yellow-400">
+              <div id="modalStars" class="flex"></div>
+              <span id="modalReviews" class="text-gray-400 text-sm ml-2"></span>
+            </div>
+          </div>
+          <div class="flex gap-4 mt-6 pt-6 border-t border-white/10">
+            <button id="modalAddToCartBtn" class="flex-1 py-4 rounded-xl bg-gradient-to-r from-scarlet to-purple text-white font-bold hover:shadow-lg transition-all">أضف للسلة</button>
+            <button onclick="closeModal()" class="px-6 py-4 rounded-xl border border-white/20 hover:bg-white/10 transition-colors font-bold">إغلاق</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="universalModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 modal-backdrop">
+      <div class="absolute inset-0" onclick="closeUniversalModal()"></div>
+      <div class="relative w-full max-w-5xl glass-card bg-[#0A0A0A]/95 border border-white/10 rounded-3xl overflow-hidden modal-content flex flex-col md:flex-row shadow-2xl max-h-[90vh]">
+        <button onclick="closeUniversalModal()" class="absolute top-4 right-4 z-20 p-2 rounded-full bg-black/50 text-white hover:bg-scarlet transition-colors">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <div class="w-full md:w-5/12 h-64 md:h-auto relative bg-black/40 overflow-hidden group">
+          <img id="uniModalImage" src="" alt="Detail" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+          <div class="absolute bottom-6 left-6 right-6">
+            <span id="uniModalSubtitle" class="text-aqua text-xs font-bold uppercase tracking-widest mb-2 block"></span>
+            <h3 id="uniModalOverlayTitle" class="text-white text-2xl font-bold"></h3>
+          </div>
+        </div>
+        <div class="w-full md:w-7/12 p-8 md:p-10 flex flex-col overflow-y-auto custom-scrollbar">
+          <h2 id="uniModalTitle" class="text-3xl md:text-4xl font-bold mb-6 gradient-text"></h2>
+          <div class="prose prose-invert max-w-none mb-8">
+            <p id="uniModalDesc" class="text-[var(--text-secondary)] leading-relaxed text-lg"></p>
+          </div>
+          <div id="uniModalFeatures" class="hidden mb-8 space-y-3"></div>
+          <div id="uniModalMeta" class="hidden grid-cols-2 gap-4 mb-8 text-sm">
+            <div class="glass-card p-3"><span class="block text-[var(--text-secondary)] text-xs">Client</span><span id="metaClient" class="font-bold text-white"></span></div>
+            <div class="glass-card p-3"><span class="block text-[var(--text-secondary)] text-xs">Year</span><span id="metaYear" class="font-bold text-white"></span></div>
+          </div>
+          <div class="mt-auto pt-6 border-t border-white/10 flex gap-4">
+            <button onclick="scrollToSection('brief'); closeUniversalModal()" class="flex-1 py-4 rounded-xl bg-gradient-to-r from-scarlet to-purple text-white font-bold hover:shadow-lg transition-all flex items-center justify-center gap-2">
+              <span data-ar="اطلب الخدمة الآن" data-en="Request Now">اطلب الخدمة الآن</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 rtl:rotate-180"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+
+</html>
